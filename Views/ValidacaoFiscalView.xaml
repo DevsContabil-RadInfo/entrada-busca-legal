@@ -1,0 +1,690 @@
+<UserControl x:Class="EntradaBuscaLegal.Views.ValidacaoFiscalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:EntradaBuscaLegal.Views"
+             xmlns:vm="clr-namespace:EntradaBuscaLegal.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:ValidacaoFiscalViewModel}"
+             d:DesignWidth="1440" d:DesignHeight="860"
+             FontFamily="{DynamicResource BL.Font}"
+             TextElement.Foreground="#1E293B"
+             Background="#F1F5F9"
+             UseLayoutRounding="True"
+             TextOptions.TextFormattingMode="Display">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/EntradaBuscaLegal;component/Theme/BuscaLegalTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <views:VisibilidadeConverter x:Key="Vis" />
+            <views:MaiusculasConverter x:Key="Upper" />
+
+            <!-- Card de um campo de detalhe (título 10px uppercase + valor) -->
+            <DataTemplate x:Key="CampoTemplate">
+                <Border x:Name="Card" Style="{StaticResource BL.FieldCard}" Width="190" Margin="0,0,8,8">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Titulo, Converter={StaticResource Upper}}" Style="{StaticResource BL.MiniLabel}" />
+                        <TextBlock x:Name="Valor" Text="{Binding ValorExibicao}" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BL.TextStrong}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Largo}" Value="True">
+                        <Setter TargetName="Card" Property="Width" Value="388" />
+                        <Setter TargetName="Valor" Property="FontSize" Value="12" />
+                        <Setter TargetName="Valor" Property="FontWeight" Value="Normal" />
+                        <Setter TargetName="Valor" Property="Foreground" Value="{StaticResource BL.TextBody}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsVazio}" Value="True">
+                        <Setter TargetName="Valor" Property="Foreground" Value="{StaticResource BL.TextSubtle}" />
+                        <Setter TargetName="Valor" Property="FontWeight" Value="Normal" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Alerta}" Value="True">
+                        <Setter TargetName="Card" Property="Background" Value="{StaticResource BL.WarningBg}" />
+                        <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BL.WarningBorder}" />
+                        <Setter TargetName="Valor" Property="Foreground" Value="{StaticResource BL.WarningText}" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <ItemsPanelTemplate x:Key="WrapPanelTemplate">
+                <WrapPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+
+            <!-- Lista de grupos (ex.: "Saída / tributação", "Crédito na entrada") -->
+            <DataTemplate x:Key="GrupoTemplate">
+                <StackPanel Margin="0,0,0,8">
+                    <TextBlock Text="{Binding Titulo, Converter={StaticResource Upper}}" Style="{StaticResource BL.SectionTitle}" />
+                    <ItemsControl ItemsSource="{Binding Campos}" ItemTemplate="{StaticResource CampoTemplate}"
+                                  ItemsPanel="{StaticResource WrapPanelTemplate}" />
+                </StackPanel>
+            </DataTemplate>
+
+            <Style x:Key="TabScroll" TargetType="ScrollViewer">
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+                <Setter Property="Padding" Value="16,14,8,8" />
+            </Style>
+
+            <Style x:Key="SemDados" TargetType="TextBlock" BasedOn="{StaticResource BL.Caption}">
+                <Setter Property="Margin" Value="16" />
+                <Setter Property="Foreground" Value="{StaticResource BL.TextMuted}" />
+            </Style>
+
+            <Style x:Key="JsonBox" TargetType="TextBox">
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="FontFamily" Value="{StaticResource BL.FontMono}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{StaticResource BL.TextBody}" />
+                <Setter Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.Border}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="10" />
+                <Setter Property="TextWrapping" Value="NoWrap" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+            </Style>
+
+            <!-- Botão "Marcar como validado" muda para estilo de sucesso quando validado -->
+            <Style x:Key="BotaoValidar" TargetType="Button" BasedOn="{StaticResource BL.ButtonPrimary}">
+                <Setter Property="Content" Value="✓  Marcar como validado" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Validado}" Value="True">
+                        <Setter Property="Content" Value="✓  Validado — desfazer" />
+                        <Setter Property="Background" Value="{StaticResource BL.SuccessBg}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource BL.SuccessBorder}" />
+                        <Setter Property="Foreground" Value="{StaticResource BL.SuccessText}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <UserControl.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding Configuracoes.FecharCommand}" />
+    </UserControl.InputBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ================= Cabeçalho ================= -->
+        <Border Grid.Row="0" Background="{StaticResource BL.Surface}" BorderBrush="{StaticResource BL.Border}" BorderThickness="0,0,0,1"
+                Padding="24,14" Effect="{StaticResource BL.ShadowSm}" Panel.ZIndex="2">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Border Width="40" Height="40" CornerRadius="{StaticResource BL.Radius}" Background="{StaticResource BL.Primary}"
+                            ToolTip="Busca.Legal — validação fiscal por nota de entrada">
+                        <TextBlock Text="BL" Foreground="White" FontWeight="Bold" FontSize="14"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Validação Fiscal de Itens" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource BL.TextStrong}" />
+                        <TextBlock Text="Nota fiscal de entrada · integração Busca.Legal" FontSize="12" Foreground="{StaticResource BL.TextMuted}" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Style="{StaticResource BL.Chip}" Background="{StaticResource BL.WarningBg}" BorderBrush="{StaticResource BL.WarningBorder}"
+                            TextElement.Foreground="{StaticResource BL.WarningText}" Margin="0,0,8,0"
+                            Visibility="{Binding ModoDemonstracao, Converter={StaticResource Vis}}"
+                            ToolTip="Dados fictícios. Desative ModoDemonstracao em appsettings.json para usar o banco e a API reais.">
+                        <TextBlock Text="Demonstração" />
+                    </Border>
+                    <Button Style="{StaticResource BL.ButtonIcon}" Width="40" Height="40"
+                            Command="{Binding Configuracoes.AbrirCommand}" ToolTip="{Binding DicaEngrenagem}"
+                            AutomationProperties.Name="Configurações — chave de API Busca.Legal">
+                        <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource BL.TextBody}" />
+                    </Button>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ProgressBar Grid.Row="1" Style="{StaticResource BL.ProgressBar}" IsIndeterminate="{Binding IsOcupado}"
+                     Visibility="{Binding IsOcupado, Converter={StaticResource Vis}}" Panel.ZIndex="3" VerticalAlignment="Top" />
+
+        <!-- ================= Filtros + parâmetros ================= -->
+        <Border Grid.Row="2" Background="{StaticResource BL.Surface}" BorderBrush="{StaticResource BL.Border}" BorderThickness="0,0,0,1" Padding="24,14,24,14">
+            <StackPanel>
+                <!-- Linha 1: loja, nota, fornecedor -->
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Width="300" Margin="0,0,16,0">
+                        <TextBlock Text="Loja" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBox}" ItemsSource="{Binding Lojas}" SelectedItem="{Binding LojaSelecionada}"
+                                  IsEnabled="{Binding IsOcupado, Converter={x:Static views:InverterBool.Instancia}}"
+                                  Visibility="{Binding NotaFixa, Converter={StaticResource Vis}, ConverterParameter=Inverter}" />
+                        <!-- Aberta pelo launcher: loja fixa, definida no INI -->
+                        <ComboBox Style="{StaticResource BL.ComboBoxSomenteLeitura}" ItemsSource="{Binding Lojas}" SelectedItem="{Binding LojaSelecionada}"
+                                  ToolTip="Loja definida na abertura (não editável)"
+                                  Visibility="{Binding NotaFixa, Converter={StaticResource Vis}}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Style="{StaticResource BL.FieldLabel}">
+                            <Run Text="Número da nota de entrada" />
+                            <Run Text="{Binding DicaNumeroNota, Mode=OneWay}" Foreground="{StaticResource BL.TextSubtle}" FontWeight="Normal" />
+                        </TextBlock>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="TxtNumeroNota" Width="160" FontWeight="SemiBold" IsReadOnly="{Binding NotaFixa}"
+                                     Tag="Nº NF ou cód. entrada" Text="{Binding NumeroNota, UpdateSourceTrigger=PropertyChanged}">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource BL.TextBox}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding NotaFixa}" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+                                                <Setter Property="Focusable" Value="False" />
+                                                <Setter Property="ToolTip" Value="Nota definida na abertura (não editável)" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBox.Style>
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding BuscarNotaCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+                            <Button Style="{StaticResource BL.ButtonIcon}" Margin="8,0,0,0" Command="{Binding BuscarNotaCommand}"
+                                    Visibility="{Binding NotaFixa, Converter={StaticResource Vis}, ConverterParameter=Inverter}"
+                                    ToolTip="Carregar itens da nota" AutomationProperties.Name="Carregar itens da nota">
+                                <Canvas Width="16" Height="16">
+                                    <Ellipse Width="11" Height="11" Canvas.Left="1.5" Canvas.Top="1.5" Stroke="{StaticResource BL.TextBody}" StrokeThickness="1.8" />
+                                    <Line X1="11" Y1="11" X2="14.5" Y2="14.5" Stroke="{StaticResource BL.TextBody}" StrokeThickness="1.8" StrokeEndLineCap="Round" />
+                                </Canvas>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel MinWidth="160" MaxWidth="340">
+                        <TextBlock Text="Fornecedor" Style="{StaticResource BL.FieldLabel}" />
+                        <TextBlock Text="{Binding Fornecedor}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource BL.Text}"
+                                   Height="36" Padding="0,9,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Fornecedor}" />
+                    </StackPanel>
+                </WrapPanel>
+
+                <!-- Linha 2: parâmetros da consulta (mesmos campos/ordem de parametros-consulta.tsx) -->
+                <TextBlock Text="PARÂMETROS DA CONSULTA BUSCA.LEGAL" Style="{StaticResource BL.SectionTitle}" Margin="0,14,0,8" />
+                <UniformGrid Columns="7" Margin="0,0,-12,0">
+                    <UniformGrid.Resources>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Margin" Value="0,0,12,0" />
+                        </Style>
+                    </UniformGrid.Resources>
+                    <StackPanel ToolTip="UF do fornecedor da nota (não editável)">
+                        <TextBlock Text="UF origem" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBoxSomenteLeitura}" ItemsSource="{Binding Ufs}" SelectedValuePath="Valor" SelectedValue="{Binding UfOrigem}" />
+                    </StackPanel>
+                    <StackPanel ToolTip="UF da loja (Parametro2) (não editável)">
+                        <TextBlock Text="UF destino" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBoxSomenteLeitura}" ItemsSource="{Binding Ufs}" SelectedValuePath="Valor" SelectedValue="{Binding UfDestino}" />
+                    </StackPanel>
+                    <StackPanel ToolTip="Sempre Entrada (não editável)">
+                        <TextBlock Text="Entrada / Saída" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBoxSomenteLeitura}" ItemsSource="{Binding OpcoesEntradaSaida}" SelectedValuePath="Valor" SelectedValue="{Binding EntradaSaida}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Natureza da operação" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBox}" ItemsSource="{Binding NaturezasOperacao}" SelectedValuePath="Valor" SelectedValue="{Binding NatOp}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Remetente" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBox}" ItemsSource="{Binding Remetentes}" SelectedValuePath="Valor" SelectedValue="{Binding Remetente}" />
+                    </StackPanel>
+                    <StackPanel ToolTip="Parâmetro SEGMENTO BUSCA.LEGAL da loja (não editável)">
+                        <TextBlock Text="Destinatário" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBoxSomenteLeitura}" ItemsSource="{Binding Destinatarios}" SelectedValuePath="Valor" SelectedValue="{Binding Destinatario}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Finalidade" Style="{StaticResource BL.FieldLabel}" />
+                        <ComboBox Style="{StaticResource BL.ComboBox}" ItemsSource="{Binding Finalidades}" SelectedValuePath="Valor" SelectedValue="{Binding Finalidade}"
+                                  IsEnabled="{Binding FinalidadeHabilitada}" />
+                    </StackPanel>
+                </UniformGrid>
+
+                <!-- Linha 3: ação principal + mensagens -->
+                <DockPanel Margin="0,14,0,0" LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource BL.ButtonSecondary}" Content="Cancelar" Margin="0,0,8,0" Command="{Binding CancelarCommand}"
+                                Visibility="{Binding IsOcupado, Converter={StaticResource Vis}}" />
+                        <Button Style="{StaticResource BL.ButtonPrimary}" Command="{Binding EnviarCommand}" MinWidth="200" IsDefault="False"
+                                ToolTip="Envia os itens da nota com os parâmetros acima para a API Busca.Legal">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M1,8 L15,1 L10,15 L7.5,9.5 Z M7.5,9.5 L15,1" Stroke="White" StrokeThickness="1.6" StrokeLineJoin="Round"
+                                      Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" />
+                                <TextBlock Text="Validar na Busca.Legal" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="{Binding Progresso}" FontSize="12" Foreground="{StaticResource BL.Primary}" FontWeight="Medium"
+                                   Visibility="{Binding Progresso, Converter={StaticResource Vis}}" />
+                        <Border Background="{StaticResource BL.DangerBg}" BorderBrush="{StaticResource BL.DangerBorder}" BorderThickness="1"
+                                CornerRadius="{StaticResource BL.Radius}" Padding="10,6" HorizontalAlignment="Left"
+                                Visibility="{Binding MensagemErro, Converter={StaticResource Vis}}">
+                            <TextBlock Text="{Binding MensagemErro}" FontSize="13" Foreground="{StaticResource BL.Danger}" TextWrapping="Wrap" />
+                        </Border>
+                        <TextBlock Text="{Binding MensagemInfo}" FontSize="13" Foreground="{StaticResource BL.TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                   Visibility="{Binding MensagemInfo, Converter={StaticResource Vis}}" />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= Resultados: master / detail ================= -->
+        <Grid Grid.Row="3" Margin="24,16,24,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*" MinWidth="420" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="6*" MinWidth="460" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Esquerda: grid de itens -->
+            <Border Grid.Column="0" Style="{StaticResource BL.Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Margin="16,12" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Itens da nota" Style="{StaticResource BL.CardTitle}" />
+                            <Border Style="{StaticResource BL.Chip}" Margin="8,0,0,0" Visibility="{Binding TemItens, Converter={StaticResource Vis}}">
+                                <TextBlock Text="{Binding Itens.Count}" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                                    Visibility="{Binding TemItens, Converter={StaticResource Vis}}">
+                            <TextBlock Text="{Binding ResumoValidacao}" FontSize="12" Foreground="{StaticResource BL.TextSecondary}" VerticalAlignment="Center" />
+                            <ProgressBar Width="110" Height="6" Margin="10,0,0,0" Maximum="100" Value="{Binding PercentualValidado, Mode=OneWay}"
+                                         Foreground="{StaticResource BL.Success}" Background="{StaticResource BL.BorderSoft}" BorderThickness="0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Grid.Row="1" ClipToBounds="True" CornerRadius="0,0,12,12">
+                        <Grid>
+                            <DataGrid x:Name="GridItens" Style="{StaticResource BL.DataGrid}" ItemsSource="{Binding Itens}"
+                                      SelectedItem="{Binding ItemSelecionado}" SelectionChanged="GridItens_SelectionChanged"
+                                      Visibility="{Binding TemItens, Converter={StaticResource Vis}}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ITEM" Binding="{Binding NumeroItem}" Width="58" />
+                                    <DataGridTextColumn Header="CODPROD" Binding="{Binding CodProd}" Width="86">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontWeight" Value="Medium" />
+                                                <Setter Property="Foreground" Value="{StaticResource BL.TextStrong}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="BARRA1" Binding="{Binding Barra1}" Width="134" />
+                                    <DataGridTextColumn Header="DESCRIÇÃO" Binding="{Binding Descricao}" Width="*" MinWidth="140">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                                <Setter Property="ToolTip" Value="{Binding Descricao}" />
+                                                <Setter Property="Foreground" Value="{StaticResource BL.TextBody}" />
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                    <DataGridTextColumn Header="NCM" Binding="{Binding Ncm}" Width="90" />
+                                    <DataGridTemplateColumn Header="STATUS" Width="122">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Style="{StaticResource BL.StatusChip}" ToolTip="{Binding MensagemErro}">
+                                                    <TextBlock Text="{Binding StatusTexto}" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="32"
+                                        Visibility="{Binding TemItens, Converter={StaticResource Vis}, ConverterParameter=Inverter}">
+                                <TextBlock Text="Nenhuma nota carregada" FontSize="14" FontWeight="Medium" Foreground="{StaticResource BL.TextSecondary}" HorizontalAlignment="Center" />
+                                <TextBlock Text="Selecione a loja, informe o número da nota de entrada e clique em Validar na Busca.Legal."
+                                           Style="{StaticResource BL.Caption}" Foreground="{StaticResource BL.TextMuted}" TextAlignment="Center" Margin="0,4,0,0" MaxWidth="320" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Style="{StaticResource BL.Splitter}" ResizeBehavior="PreviousAndNext" />
+
+            <!-- Direita: detalhe do item -->
+            <Border Grid.Column="2" Style="{StaticResource BL.Card}">
+                <Grid>
+                    <!-- Estado vazio -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="32"
+                                Visibility="{Binding ItemSelecionado, Converter={StaticResource Vis}, ConverterParameter=Inverter}">
+                        <TextBlock Text="Detalhes fiscais do item" FontSize="14" FontWeight="Medium" Foreground="{StaticResource BL.TextSecondary}" HorizontalAlignment="Center" />
+                        <TextBlock Text="Selecione um item na lista para ver ICMS, IPI, PIS/COFINS, NCM e Reforma Tributária retornados pela Busca.Legal."
+                                   Style="{StaticResource BL.Caption}" Foreground="{StaticResource BL.TextMuted}" TextAlignment="Center" Margin="0,4,0,0" MaxWidth="360" />
+                    </StackPanel>
+
+                    <Grid DataContext="{Binding ItemSelecionado}" Visibility="{Binding Converter={StaticResource Vis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Cabeçalho do item -->
+                        <StackPanel Grid.Row="0" Margin="16,14,16,10">
+                            <DockPanel LastChildFill="True">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                                    <Button Style="{StaticResource BL.ButtonSmall}" Content="‹" Width="30" Padding="0"
+                                            Command="{Binding DataContext.ItemAnteriorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" ToolTip="Item anterior" />
+                                    <TextBlock Text="{Binding DataContext.PosicaoItem, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               FontSize="12" Foreground="{StaticResource BL.TextMuted}" VerticalAlignment="Center" Margin="8,0" />
+                                    <Button Style="{StaticResource BL.ButtonSmall}" Content="›" Width="30" Padding="0" Margin="0,0,12,0"
+                                            Command="{Binding DataContext.ProximoItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" ToolTip="Próximo item" />
+                                    <Button Style="{StaticResource BotaoValidar}" Height="30" FontSize="12" Padding="12,0"
+                                            Command="{Binding DataContext.AlternarValidadoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            ToolTip="Marca o item como conferido e avança para o próximo pendente" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource BL.CardTitle}">
+                                            <Run Text="Item" /><Run Text=" " /><Run Text="{Binding NumeroItem, Mode=OneWay}" />
+                                            <Run Text="·" Foreground="{StaticResource BL.TextSubtle}" />
+                                            <Run Text="Codprod" /><Run Text=" " /><Run Text="{Binding CodProd, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <Border Style="{StaticResource BL.StatusChip}" Margin="10,0,0,0">
+                                            <TextBlock Text="{Binding StatusTexto}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Descricao}" Style="{StaticResource BL.Caption}" Margin="0,3,12,0" />
+                                    <TextBlock Text="{Binding HistoricoTexto}" FontSize="11" Foreground="{StaticResource BL.TextMuted}" Margin="0,2,12,0"
+                                               Visibility="{Binding HistoricoTexto, Converter={StaticResource Vis}}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                        </StackPanel>
+
+                        <!-- Alertas do item -->
+                        <StackPanel Grid.Row="1" Margin="16,0,16,8">
+                            <Border Background="{StaticResource BL.DangerBg}" BorderBrush="{StaticResource BL.DangerBorder}" BorderThickness="1"
+                                    CornerRadius="{StaticResource BL.Radius}" Padding="10,8" Margin="0,0,0,6"
+                                    Visibility="{Binding MensagemErro, Converter={StaticResource Vis}}">
+                                <TextBlock Text="{Binding MensagemErro}" FontSize="12" Foreground="{StaticResource BL.Danger}" TextWrapping="Wrap" />
+                            </Border>
+                            <Border Background="{StaticResource BL.SurfaceMuted}" BorderBrush="{StaticResource BL.Border}" BorderThickness="1"
+                                    CornerRadius="{StaticResource BL.Radius}" Padding="10,8"
+                                    Visibility="{Binding IsAguardando, Converter={StaticResource Vis}}">
+                                <TextBlock FontSize="12" Foreground="{StaticResource BL.TextSecondary}" TextWrapping="Wrap"
+                                           Text="Aguardando consulta. Confira os parâmetros e clique em Validar na Busca.Legal." />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Abas de detalhe -->
+                        <TabControl Grid.Row="2" Style="{StaticResource BL.TabControl}" Background="Transparent" BorderThickness="0"
+                                    Visibility="{Binding TemDetalhes, Converter={StaticResource Vis}}">
+                            <TabItem Header="Reforma Tributária">
+                                <Grid>
+                                    <ScrollViewer Style="{StaticResource TabScroll}">
+                                        <StackPanel>
+                                            <Border Background="{StaticResource BL.PrimaryLight}" CornerRadius="{StaticResource BL.Radius}" Padding="10,8" Margin="0,0,8,12"
+                                                    Visibility="{Binding MensagemReforma, Converter={StaticResource Vis}}">
+                                                <TextBlock Text="{Binding MensagemReforma}" FontSize="12" Foreground="{StaticResource BL.PrimaryDark}" TextWrapping="Wrap" />
+                                            </Border>
+
+                                            <!-- Destaque: CST e cClassTrib de IBS/CBS, sistema (RAD) x Busca.Legal -->
+                                            <TextBlock Style="{StaticResource BL.SectionTitle}" Text="NCM E REFORMA · SISTEMA × BUSCA.LEGAL" Margin="0,0,0,8"
+                                                       Visibility="{Binding Comparativo, Converter={StaticResource Vis}}" />
+                                            <ItemsControl ItemsSource="{Binding Comparativo}" Margin="0,0,8,16">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border x:Name="Card" Background="{StaticResource BL.Surface}" BorderBrush="{StaticResource BL.Border}" BorderThickness="1"
+                                                                CornerRadius="{StaticResource BL.Radius}" Margin="0,0,8,0">
+                                                            <StackPanel>
+                                                                <DockPanel Margin="12,10,12,8">
+                                                                    <Border DockPanel.Dock="Right" x:Name="Chip" Style="{StaticResource BL.Chip}"
+                                                                            Background="{StaticResource BL.SurfaceMuted}" BorderBrush="{StaticResource BL.Border}">
+                                                                        <TextBlock Text="{Binding SituacaoTexto}" x:Name="ChipTexto" Foreground="{StaticResource BL.TextSecondary}" />
+                                                                    </Border>
+                                                                    <TextBlock Text="{Binding Tributo, Converter={StaticResource Upper}}" FontSize="12" FontWeight="SemiBold"
+                                                                               Foreground="{StaticResource BL.TextStrong}" VerticalAlignment="Center" />
+                                                                </DockPanel>
+                                                                <Grid Margin="12,0,12,10">
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <StackPanel>
+                                                                        <TextBlock Text="SISTEMA (RAD)" FontSize="10" Foreground="{StaticResource BL.TextMuted}" />
+                                                                        <TextBlock x:Name="Rad" Text="{Binding Rad}" FontFamily="{StaticResource BL.Font}" FontSize="18" FontWeight="SemiBold"
+                                                                                   Foreground="{StaticResource BL.TextStrong}" Margin="0,2,0,2" />
+                                                                        <TextBlock Text="{Binding RadDescricao}" FontSize="11" Foreground="{StaticResource BL.TextSecondary}" TextWrapping="Wrap" />
+                                                                    </StackPanel>
+                                                                    <StackPanel Grid.Column="2">
+                                                                        <TextBlock Text="BUSCA.LEGAL" FontSize="10" Foreground="{StaticResource BL.TextMuted}" />
+                                                                        <TextBlock x:Name="Api" Text="{Binding Api}" FontFamily="{StaticResource BL.Font}" FontSize="18" FontWeight="SemiBold"
+                                                                                   Foreground="{StaticResource BL.Primary}" Margin="0,2,0,2" />
+                                                                        <TextBlock Text="{Binding ApiDescricao}" FontSize="11" Foreground="{StaticResource BL.TextSecondary}" TextWrapping="Wrap" />
+                                                                    </StackPanel>
+                                                                </Grid>
+                                                            </StackPanel>
+                                                        </Border>
+                                                        <DataTemplate.Triggers>
+                                                            <DataTrigger Binding="{Binding Situacao}" Value="conforme">
+                                                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BL.SuccessBorder}" />
+                                                                <Setter TargetName="Chip" Property="Background" Value="{StaticResource BL.SuccessBg}" />
+                                                                <Setter TargetName="Chip" Property="BorderBrush" Value="{StaticResource BL.SuccessBorder}" />
+                                                                <Setter TargetName="ChipTexto" Property="Foreground" Value="{StaticResource BL.SuccessText}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsDivergencia}" Value="True">
+                                                                <Setter TargetName="Card" Property="Background" Value="#FFFDF6E3" />
+                                                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource BL.WarningBorder}" />
+                                                                <Setter TargetName="Chip" Property="Background" Value="{StaticResource BL.WarningBg}" />
+                                                                <Setter TargetName="Chip" Property="BorderBrush" Value="{StaticResource BL.WarningBorder}" />
+                                                                <Setter TargetName="ChipTexto" Property="Foreground" Value="{StaticResource BL.WarningText}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Rad}" Value="">
+                                                                <Setter TargetName="Rad" Property="Text" Value="—" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Api}" Value="">
+                                                                <Setter TargetName="Api" Property="Text" Value="—" />
+                                                            </DataTrigger>
+                                                        </DataTemplate.Triggers>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <TextBlock Style="{StaticResource BL.SectionTitle}" Text="DETALHES DA REGRA" Margin="0,0,0,8"
+                                                       Visibility="{Binding GruposReforma, Converter={StaticResource Vis}}" />
+                                            <ItemsControl ItemsSource="{Binding GruposReforma}" ItemTemplate="{StaticResource GrupoTemplate}" />
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                    <TextBlock Style="{StaticResource SemDados}" Text="Sem regra da Reforma Tributária (IBS/CBS/IS) retornada para este item."
+                                               Visibility="{Binding GruposReforma, Converter={StaticResource Vis}, ConverterParameter=Inverter}" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="ICMS">
+                                <Grid>
+                                    <ScrollViewer Style="{StaticResource TabScroll}">
+                                        <ItemsControl ItemsSource="{Binding GruposIcms}" ItemTemplate="{StaticResource GrupoTemplate}" />
+                                    </ScrollViewer>
+                                    <TextBlock Style="{StaticResource SemDados}" Text="Sem dados de ICMS para este item."
+                                               Visibility="{Binding GruposIcms, Converter={StaticResource Vis}, ConverterParameter=Inverter}" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="IPI">
+                                <Grid>
+                                    <ScrollViewer Style="{StaticResource TabScroll}">
+                                        <ItemsControl ItemsSource="{Binding GruposIpi}" ItemTemplate="{StaticResource GrupoTemplate}" />
+                                    </ScrollViewer>
+                                    <TextBlock Style="{StaticResource SemDados}" Text="Sem dados de IPI para este item."
+                                               Visibility="{Binding GruposIpi, Converter={StaticResource Vis}, ConverterParameter=Inverter}" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="PIS / COFINS">
+                                <Grid>
+                                    <ScrollViewer Style="{StaticResource TabScroll}">
+                                        <ItemsControl ItemsSource="{Binding GruposPisCofins}" ItemTemplate="{StaticResource GrupoTemplate}" />
+                                    </ScrollViewer>
+                                    <TextBlock Style="{StaticResource SemDados}" Text="Sem dados de PIS/COFINS para este item."
+                                               Visibility="{Binding GruposPisCofins, Converter={StaticResource Vis}, ConverterParameter=Inverter}" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="Produto / NCM">
+                                <Grid>
+                                    <ScrollViewer Style="{StaticResource TabScroll}">
+                                        <ItemsControl ItemsSource="{Binding GruposNcm}" ItemTemplate="{StaticResource GrupoTemplate}" />
+                                    </ScrollViewer>
+                                    <TextBlock Style="{StaticResource SemDados}" Text="Sem dados do produto para este item."
+                                               Visibility="{Binding GruposNcm, Converter={StaticResource Vis}, ConverterParameter=Inverter}" />
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="JSON">
+                                <Grid Margin="16,14,16,12">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="2*" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="3*" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="ENVIADO (TOKEN MASCARADO)" Style="{StaticResource BL.SectionTitle}" />
+                                    <TextBox Grid.Row="1" Style="{StaticResource JsonBox}" Text="{Binding JsonEnviado, Mode=OneWay}" />
+                                    <TextBlock Grid.Row="2" Text="RETORNO DA API" Style="{StaticResource BL.SectionTitle}" Margin="0,12,0,8" />
+                                    <TextBox Grid.Row="3" Style="{StaticResource JsonBox}" Text="{Binding JsonRetorno, Mode=OneWay}" />
+                                </Grid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ================= Modal de configurações (engrenagem) ================= -->
+        <Grid Grid.Row="0" Grid.RowSpan="4" Panel.ZIndex="50" DataContext="{Binding Configuracoes}"
+              Visibility="{Binding IsAberto, Converter={StaticResource Vis}}">
+            <Border Background="#800F172A" MouseLeftButtonDown="FundoModal_MouseLeftButtonDown" />
+            <Border Width="448" VerticalAlignment="Center" HorizontalAlignment="Center" Background="{StaticResource BL.Surface}"
+                    CornerRadius="16" Padding="24" Effect="{StaticResource BL.ShadowMd}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,16">
+                        <Button DockPanel.Dock="Right" Command="{Binding FecharCommand}" Cursor="Hand" Background="Transparent" BorderThickness="0"
+                                ToolTip="Fechar" AutomationProperties.Name="Fechar">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <TextBlock x:Name="X" Text="×" FontSize="24" Foreground="{StaticResource BL.TextSubtle}" Margin="0,-6,0,0" />
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="X" Property="Foreground" Value="{StaticResource BL.TextSecondary}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                        <TextBlock Text="{Binding Titulo}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource BL.TextStrong}" />
+                    </DockPanel>
+
+                    <!-- Modo formulário -->
+                    <StackPanel Visibility="{Binding IsModoLista, Converter={StaticResource Vis}, ConverterParameter=Inverter}">
+                        <Border Style="{StaticResource BL.FieldCard}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="CHAVE EM USO" Style="{StaticResource BL.MiniLabel}" />
+                                <TextBlock Text="{Binding ChaveEmUso}" FontSize="13" FontWeight="SemiBold" FontFamily="{StaticResource BL.Font}"
+                                           Foreground="{StaticResource BL.TextStrong}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="Token Busca.Legal" FontSize="14" FontWeight="Medium" Foreground="{StaticResource BL.TextBody}" Margin="0,0,0,4" />
+                        <PasswordBox x:Name="TxtToken" Style="{StaticResource BL.PasswordBox}" PasswordChanged="TxtToken_PasswordChanged" Margin="0,0,0,16" />
+
+                        <TextBlock Text="Ambiente" FontSize="14" FontWeight="Medium" Foreground="{StaticResource BL.TextBody}" Margin="0,0,0,4" />
+                        <ComboBox Style="{StaticResource BL.ComboBox}" Height="40" ItemsSource="{Binding Ambientes}" SelectedValuePath="Valor"
+                                  SelectedValue="{Binding Ambiente}" Margin="0,0,0,16" />
+
+                        <TextBlock FontSize="12" Foreground="{StaticResource BL.TextMuted}" TextWrapping="Wrap" Margin="0,0,0,16">
+                            Ao salvar, a chave é gravada em <Bold>BL_CHAVE_API</Bold> (produção = 1, homologação = 2) e passa a ser usada nas consultas.
+                        </TextBlock>
+
+                        <TextBlock Text="{Binding MensagemErro}" FontSize="13" Foreground="{StaticResource BL.Danger}" TextWrapping="Wrap" Margin="0,0,0,12"
+                                   Visibility="{Binding MensagemErro, Converter={StaticResource Vis}}" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Style="{StaticResource BL.ButtonPrimary}" Height="40" Command="{Binding SalvarCommand}" Content="Salvar" />
+                            <Button Grid.Column="1" Style="{StaticResource BL.ButtonSecondary}" Height="40" Margin="8,0,0,0"
+                                    Command="{Binding VerChavesCommand}" Content="Ver chaves" />
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Modo lista -->
+                    <StackPanel Visibility="{Binding IsModoLista, Converter={StaticResource Vis}}">
+                        <TextBlock Text="Carregando chaves…" FontSize="13" Foreground="{StaticResource BL.TextMuted}" Margin="0,0,0,12"
+                                   Visibility="{Binding IsOcupado, Converter={StaticResource Vis}}" />
+                        <TextBlock Text="{Binding MensagemErro}" FontSize="13" Foreground="{StaticResource BL.Danger}" TextWrapping="Wrap" Margin="0,0,0,12"
+                                   Visibility="{Binding MensagemErro, Converter={StaticResource Vis}}" />
+                        <TextBlock Text="Nenhuma chave gravada em BL_CHAVE_API." FontSize="13" Foreground="{StaticResource BL.TextSecondary}" Margin="0,0,0,12">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding Chaves.Count}" Value="0" />
+                                                <Condition Binding="{Binding IsOcupado}" Value="False" />
+                                                <Condition Binding="{Binding MensagemErro}" Value="" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <ScrollViewer MaxHeight="256" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
+                            <ItemsControl ItemsSource="{Binding Chaves}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="Linha" Background="{StaticResource BL.SurfaceMuted}" BorderBrush="{StaticResource BL.Border}" BorderThickness="1"
+                                                CornerRadius="{StaticResource BL.Radius}" Padding="12,8" Margin="0,0,0,8">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource BL.ButtonOutlinePrimary}" Content="Usar" VerticalAlignment="Center"
+                                                        Command="{Binding DataContext.UsarChaveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}" />
+                                                <Border x:Name="EmUso" DockPanel.Dock="Right" Style="{StaticResource BL.Chip}" Margin="0,0,8,0" Visibility="Collapsed"
+                                                        Background="{StaticResource BL.SuccessBg}" BorderBrush="{StaticResource BL.SuccessBorder}"
+                                                        TextElement.Foreground="{StaticResource BL.SuccessText}">
+                                                    <TextBlock Text="Em uso" />
+                                                </Border>
+                                                <StackPanel Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding Titulo}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource BL.Text}" />
+                                                    <TextBlock Text="{Binding TokenMascarado}" FontSize="12" FontFamily="{StaticResource BL.Font}"
+                                                               Foreground="{StaticResource BL.TextSecondary}" TextTrimming="CharacterEllipsis" ToolTip="Token mascarado" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding EmUso}" Value="True">
+                                                <Setter TargetName="EmUso" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="Linha" Property="BorderBrush" Value="{StaticResource BL.SuccessBorder}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <Button Style="{StaticResource BL.ButtonSecondary}" Height="40" Content="Voltar" Command="{Binding VoltarCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

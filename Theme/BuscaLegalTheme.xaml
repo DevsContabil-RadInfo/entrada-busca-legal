@@ -1,0 +1,570 @@
+<!--
+  Design system do projeto api-busca-legal (app/globals.css + classes Tailwind usadas nas telas),
+  traduzido para WPF. Tokens:
+    rad-primary #4B73A9 · rad-primary-dark #3D5F8F · rad-primary-light #E8EEF6
+    fundo slate-100 · texto slate-800 · bordas slate-200/300 · raio 8px (rounded-lg) / 12px (rounded-xl)
+    fonte Inter (fallback Segoe UI) · campos h-9 (36px) · rótulos text-xs font-medium slate-500
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ===== Cores ===== -->
+    <Color x:Key="C.Primary">#4B73A9</Color>
+    <Color x:Key="C.PrimaryDark">#3D5F8F</Color>
+    <Color x:Key="C.PrimaryLight">#E8EEF6</Color>
+
+    <SolidColorBrush x:Key="BL.Primary" Color="{StaticResource C.Primary}" />
+    <SolidColorBrush x:Key="BL.PrimaryDark" Color="{StaticResource C.PrimaryDark}" />
+    <SolidColorBrush x:Key="BL.PrimaryLight" Color="{StaticResource C.PrimaryLight}" />
+
+    <SolidColorBrush x:Key="BL.Background" Color="#F1F5F9" />      <!-- slate-100 -->
+    <SolidColorBrush x:Key="BL.Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BL.SurfaceMuted" Color="#F8FAFC" />    <!-- slate-50 -->
+    <SolidColorBrush x:Key="BL.Border" Color="#E2E8F0" />          <!-- slate-200 -->
+    <SolidColorBrush x:Key="BL.BorderSoft" Color="#F1F5F9" />      <!-- slate-100 -->
+    <SolidColorBrush x:Key="BL.BorderInput" Color="#CBD5E1" />     <!-- slate-300 -->
+    <SolidColorBrush x:Key="BL.Text" Color="#1E293B" />            <!-- slate-800 -->
+    <SolidColorBrush x:Key="BL.TextStrong" Color="#0F172A" />      <!-- slate-900 -->
+    <SolidColorBrush x:Key="BL.TextBody" Color="#334155" />        <!-- slate-700 -->
+    <SolidColorBrush x:Key="BL.TextSecondary" Color="#475569" />   <!-- slate-600 -->
+    <SolidColorBrush x:Key="BL.TextMuted" Color="#64748B" />       <!-- slate-500 -->
+    <SolidColorBrush x:Key="BL.TextSubtle" Color="#94A3B8" />      <!-- slate-400 -->
+
+    <SolidColorBrush x:Key="BL.SuccessBg" Color="#ECFDF5" />       <!-- emerald-50 -->
+    <SolidColorBrush x:Key="BL.SuccessBorder" Color="#A7F3D0" />   <!-- emerald-200 -->
+    <SolidColorBrush x:Key="BL.SuccessText" Color="#065F46" />     <!-- emerald-800 -->
+    <SolidColorBrush x:Key="BL.Success" Color="#059669" />         <!-- emerald-600 -->
+    <SolidColorBrush x:Key="BL.DangerBg" Color="#FEF2F2" />        <!-- red-50 -->
+    <SolidColorBrush x:Key="BL.DangerBorder" Color="#FECACA" />    <!-- red-200 -->
+    <SolidColorBrush x:Key="BL.Danger" Color="#DC2626" />          <!-- red-600 -->
+    <SolidColorBrush x:Key="BL.WarningBg" Color="#FFFBEB" />       <!-- amber-50 -->
+    <SolidColorBrush x:Key="BL.WarningBorder" Color="#FDE68A" />   <!-- amber-200 -->
+    <SolidColorBrush x:Key="BL.WarningText" Color="#92400E" />     <!-- amber-800 -->
+    <SolidColorBrush x:Key="BL.InfoText" Color="#075985" />        <!-- sky-800 -->
+
+    <!-- ===== Tipografia / medidas ===== -->
+    <!-- Inter embutida no assembly (Fonts/*.ttf como Resource); Segoe UI só se o arquivo faltar. -->
+    <FontFamily x:Key="BL.Font">pack://application:,,,/EntradaBuscaLegal;component/Fonts/#Inter, Segoe UI</FontFamily>
+    <FontFamily x:Key="BL.FontMono">Cascadia Mono, Consolas</FontFamily>
+    <CornerRadius x:Key="BL.Radius">8</CornerRadius>
+    <CornerRadius x:Key="BL.RadiusLg">12</CornerRadius>
+
+    <DropShadowEffect x:Key="BL.ShadowSm" BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.08" Color="#0F172A" />
+    <DropShadowEffect x:Key="BL.ShadowMd" BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.12" Color="#0F172A" />
+
+    <!-- ===== Textos ===== -->
+    <Style x:Key="BL.FieldLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextMuted}" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style x:Key="BL.SectionTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextMuted}" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style x:Key="BL.CardTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextStrong}" />
+    </Style>
+    <Style x:Key="BL.Caption" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextSecondary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="BL.MiniLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextMuted}" />
+        <Setter Property="Margin" Value="0,0,0,3" />
+    </Style>
+
+    <!-- ===== Card (rounded-xl border-slate-200 bg-white shadow-sm) ===== -->
+    <Style x:Key="BL.Card" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource BL.RadiusLg}" />
+        <Setter Property="Effect" Value="{StaticResource BL.ShadowSm}" />
+    </Style>
+
+    <!-- Card de campo (rounded-lg border-slate-100 bg-slate-50/80 px-3 py-2) -->
+    <Style x:Key="BL.FieldCard" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.BorderSoft}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource BL.Radius}" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+
+    <!-- ===== TextBox (h-9 rounded-lg border-slate-300) ===== -->
+    <Style x:Key="BL.TextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource BL.Font}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextStrong}" />
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.BorderInput}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource BL.Radius}">
+                        <Grid>
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Focusable="False" />
+                            <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}" Margin="{TemplateBinding Padding}" Padding="2,0,0,0"
+                                       VerticalAlignment="Center" Foreground="{StaticResource BL.TextSubtle}" FontWeight="Normal"
+                                       IsHitTestVisible="False" Visibility="Collapsed" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="Placeholder" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource BL.Background}" />
+                            <Setter Property="Foreground" Value="{StaticResource BL.TextSubtle}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== PasswordBox (mesmo visual do TextBox) ===== -->
+    <Style x:Key="BL.PasswordBox" TargetType="PasswordBox">
+        <Setter Property="FontFamily" Value="{StaticResource BL.Font}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextStrong}" />
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.BorderInput}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="PasswordBox">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource BL.Radius}">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Focusable="False" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== ComboBox (select h-9 rounded-lg) ===== -->
+    <Style x:Key="BL.ComboToggle" TargetType="ToggleButton">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="ClickMode" Value="Press" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="Transparent">
+                        <Path x:Name="Seta" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,11,0"
+                              Data="M0,0 L4.5,4.5 L9,0" Stroke="{StaticResource BL.TextMuted}" StrokeThickness="1.6"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Seta" Property="Stroke" Value="{StaticResource BL.Primary}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BL.ComboBoxItem" TargetType="ComboBoxItem">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BL.Text}" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource BL.PrimaryLight}" />
+                            <Setter Property="Foreground" Value="{StaticResource BL.PrimaryDark}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BL.ComboBox" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{StaticResource BL.Font}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BL.Text}" />
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.BorderInput}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="10,0,30,0" />
+        <Setter Property="MaxDropDownHeight" Value="340" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource BL.ComboBoxItem}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Display}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource BL.Radius}" />
+                        <ContentPresenter x:Name="Conteudo" IsHitTestVisible="False" Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" />
+                        <ToggleButton x:Name="Toggle" Style="{StaticResource BL.ComboToggle}"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                               PopupAnimation="Fade" IsOpen="{TemplateBinding IsDropDownOpen}">
+                            <Border Margin="0,4,12,14" Background="{StaticResource BL.Surface}" BorderBrush="{StaticResource BL.Border}"
+                                    BorderThickness="1" CornerRadius="{StaticResource BL.Radius}" Padding="4"
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    MaxWidth="560" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Effect="{StaticResource BL.ShadowMd}">
+                                <ScrollViewer SnapsToDevicePixels="True" HorizontalScrollBarVisibility="Disabled">
+                                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource BL.Background}" />
+                            <Setter Property="Foreground" Value="{StaticResource BL.TextSubtle}" />
+                        </Trigger>
+                        <Trigger Property="IsHitTestVisible" Value="False">
+                            <Setter TargetName="Toggle" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Combo somente leitura: valor vindo do banco, sem seta e sem interação, texto legível -->
+    <Style x:Key="BL.ComboBoxSomenteLeitura" TargetType="ComboBox" BasedOn="{StaticResource BL.ComboBox}">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Background" Value="{StaticResource BL.Background}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.Border}" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextBody}" />
+        <Setter Property="Padding" Value="10,0,10,0" />
+    </Style>
+
+    <!-- ===== Botões ===== -->
+    <Style x:Key="BL.ButtonBase" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource BL.Font}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource BL.Radius}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.6" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- .login-button: bg rad-primary, hover rad-primary-dark -->
+    <Style x:Key="BL.ButtonPrimary" TargetType="Button" BasedOn="{StaticResource BL.ButtonBase}">
+        <Setter Property="Background" Value="{StaticResource BL.Primary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+        <Setter Property="Foreground" Value="White" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BL.PrimaryDark}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.PrimaryDark}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- border-slate-300 bg-white text-slate-700 hover:bg-slate-50 -->
+    <Style x:Key="BL.ButtonSecondary" TargetType="Button" BasedOn="{StaticResource BL.ButtonBase}">
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.BorderInput}" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextBody}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- border-rad-primary bg-white text-rad-primary hover:bg-rad-primary-light (botão "Usar") -->
+    <Style x:Key="BL.ButtonOutlinePrimary" TargetType="Button" BasedOn="{StaticResource BL.ButtonBase}">
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+        <Setter Property="Foreground" Value="{StaticResource BL.Primary}" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BL.PrimaryLight}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="BL.ButtonIcon" TargetType="Button" BasedOn="{StaticResource BL.ButtonSecondary}">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style x:Key="BL.ButtonSmall" TargetType="Button" BasedOn="{StaticResource BL.ButtonSecondary}">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <!-- ===== Chips de status ===== -->
+    <Style x:Key="BL.Chip" TargetType="Border">
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="8,2" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BL.Border}" />
+        <Setter Property="TextElement.Foreground" Value="{StaticResource BL.TextSecondary}" />
+        <Setter Property="TextElement.FontSize" Value="11" />
+        <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- Chip cujo estilo depende de StatusTipo (ItemValidacaoViewModel) -->
+    <Style x:Key="BL.StatusChip" TargetType="Border" BasedOn="{StaticResource BL.Chip}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding StatusTipo}" Value="consultando">
+                <Setter Property="Background" Value="{StaticResource BL.PrimaryLight}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.PrimaryLight}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource BL.Primary}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusTipo}" Value="consultado">
+                <Setter Property="Background" Value="{StaticResource BL.PrimaryLight}" />
+                <Setter Property="BorderBrush" Value="#C9D6E8" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource BL.PrimaryDark}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusTipo}" Value="validado">
+                <Setter Property="Background" Value="{StaticResource BL.SuccessBg}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.SuccessBorder}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource BL.SuccessText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusTipo}" Value="divergente">
+                <Setter Property="Background" Value="{StaticResource BL.WarningBg}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.WarningBorder}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource BL.WarningText}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding StatusTipo}" Value="erro">
+                <Setter Property="Background" Value="{StaticResource BL.DangerBg}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.DangerBorder}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource BL.Danger}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ===== DataGrid (thead bg-rad-primary text-white uppercase, linhas divide-slate-100) ===== -->
+    <Style x:Key="BL.DataGridColumnHeader" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource BL.Primary}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridColumnHeader">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BL.DataGridCell" TargetType="DataGridCell">
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BL.DataGridRow" TargetType="DataGridRow">
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="3,0,0,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource BL.SurfaceMuted}" />
+            </Trigger>
+            <DataTrigger Binding="{Binding Validado}" Value="True">
+                <Setter Property="Opacity" Value="0.8" />
+            </DataTrigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource BL.PrimaryLight}" />
+                <Setter Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+                <Setter Property="Opacity" Value="1" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="BL.DataGrid" TargetType="DataGrid">
+        <Setter Property="FontFamily" Value="{StaticResource BL.Font}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource BL.Text}" />
+        <Setter Property="Background" Value="{StaticResource BL.Surface}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+        <Setter Property="CanUserResizeRows" Value="False" />
+        <Setter Property="CanUserReorderColumns" Value="False" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="SelectionUnit" Value="FullRow" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BL.BorderSoft}" />
+        <Setter Property="RowHeight" Value="38" />
+        <Setter Property="EnableRowVirtualization" Value="True" />
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource BL.DataGridColumnHeader}" />
+        <Setter Property="CellStyle" Value="{StaticResource BL.DataGridCell}" />
+        <Setter Property="RowStyle" Value="{StaticResource BL.DataGridRow}" />
+    </Style>
+
+    <!-- ===== Abas (sublinhado rad-primary) ===== -->
+    <Style x:Key="BL.TabItem" TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{StaticResource BL.Font}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource BL.TextMuted}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="Bd" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="14,10" Margin="0,0,2,-1" Background="Transparent">
+                        <ContentPresenter ContentSource="Header" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource BL.TextBody}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BL.Primary}" />
+                            <Setter Property="Foreground" Value="{StaticResource BL.Primary}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BL.TabControl" TargetType="TabControl">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource BL.TabItem}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BL.Border}" BorderThickness="0,0,0,1">
+                            <TabPanel IsItemsHost="True" Margin="12,0" />
+                        </Border>
+                        <ContentPresenter ContentSource="SelectedContent" />
+                    </DockPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Barra de progresso fina ===== -->
+    <Style x:Key="BL.ProgressBar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="3" />
+        <Setter Property="Foreground" Value="{StaticResource BL.Primary}" />
+        <Setter Property="Background" Value="{StaticResource BL.PrimaryLight}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- ===== GridSplitter discreto ===== -->
+    <Style x:Key="BL.Splitter" TargetType="GridSplitter">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="SizeWE" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GridSplitter">
+                    <Border Background="Transparent">
+                        <Border Width="4" Height="40" CornerRadius="2" Background="{StaticResource BL.BorderInput}" Opacity="0.7" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
