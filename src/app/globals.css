@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #4b73a9;
+  --color-primary-dark: #3d5f8f;
+  --color-primary-light: #e8eef6;
+  --color-surface-muted: #f8fafc;
+  --font-sans: "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", monospace;
+}
+
+html, body { height: 100%; }
+body { background: #f1f5f9; color: #1e293b; font-size: 13px; }

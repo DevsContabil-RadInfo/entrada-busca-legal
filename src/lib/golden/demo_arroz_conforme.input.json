@@ -1,0 +1,158 @@
+{
+ "name": "demo_arroz_conforme",
+ "retorno": {
+  "redirect": false,
+  "url": "",
+  "consulta": true,
+  "regra_atual": {
+   "icms": {
+    "cfop": "5405",
+    "cfop_entrada": "1401",
+    "cest": "1706201",
+    "cst": "60",
+    "aliquota_cf": "18.0000",
+    "vigencia_de": "01/05/2026",
+    "vigencia_ate": "31/03/2027",
+    "dispositivo_legal": "RICMS/SP, art313W",
+    "inf_adicionais": "RICMS/SP, art313W",
+    "hash_retorno": "demo"
+   },
+   "credito_icms": {
+    "indicador_credito": "0",
+    "cst_entrada": "60",
+    "vigencia_de": "01/01/2001",
+    "dispositivo_legal": "RICMS/SP, art 59, art61, art272"
+   },
+   "ipi": {
+    "cst": "53",
+    "cenq": "999",
+    "generico": "ipi_equiparado=1;ipi_cenq=999",
+    "vigencia_de": "01/05/2015",
+    "dispositivo_legal": "LF 13097/2015, art18",
+    "inf_adicionais": "LF 13097/2015, art18",
+    "hash_retorno": "demo"
+   },
+   "credito_ipi": {
+    "indicador_credito": "0",
+    "cst_entrada": "49"
+   },
+   "pis": {
+    "cst": "01",
+    "bc_composicao": "2",
+    "aliquota": "1.6500",
+    "vigencia_de": "01/12/2002",
+    "vigencia_ate": "31/12/2026",
+    "dispositivo_legal": "LF 10637/2002, art1. LF 10637/2002, art2",
+    "hash_retorno": "demo"
+   },
+   "credito_pis": {
+    "indicador_credito": "1",
+    "cst_entrada": "50",
+    "percentual_credito": "100.0000",
+    "vigencia_de": "01/12/2002",
+    "vigencia_ate": "31/12/2026",
+    "dispositivo_legal": "LF 10637/2002, art3, incI"
+   },
+   "cofins": {
+    "cst": "01",
+    "bc_composicao": "2",
+    "aliquota": "7.6000",
+    "vigencia_de": "01/02/2004",
+    "vigencia_ate": "31/12/2026",
+    "dispositivo_legal": "LF 10833/2003, art1. LF 10833/2003, art2",
+    "hash_retorno": "demo"
+   },
+   "credito_cofins": {
+    "indicador_credito": "1",
+    "cst_entrada": "50",
+    "percentual_credito": "100.0000",
+    "vigencia_de": "01/02/2004",
+    "vigencia_ate": "31/12/2026",
+    "dispositivo_legal": "LF 10833/2003, art3, incI"
+   },
+   "cod_prod": "NCM_10063021-0",
+   "NCM": "10063021",
+   "ex_tipi": "",
+   "EAN": "7890000000017",
+   "cean14": "",
+   "cean14_med": "",
+   "flag_medicamento": ""
+  },
+  "regra_reforma": {
+   "IBSUF": {
+    "cst": "000 - Operação Tributável com Alíquota Básica",
+    "cClassTrib": "000001 - Situações tributadas integralmente pelo IBS e CBS.",
+    "bc_composicao": "Valor da operação sem tributos:  vBC = (qTrib * vUnTrib) + vFrete + vSeg - vDesc + vOutro - vPIS - vCOFINS - vICMS",
+    "pIBSUF": "0.10",
+    "adRemIBSUF": "",
+    "unidade": "",
+    "pCredPres": "",
+    "pDif": "",
+    "pRedAliq": "",
+    "pAliqEfet": "",
+    "gDeson": {
+     "CST_trib": "",
+     "cClassTrib_trib": "",
+     "pAliq": ""
+    },
+    "vigencia_de": "2026-01-01",
+    "vigencia_ate": "2026-12-31",
+    "dispositivo_legal": "Art. 343 da LC 214/2025",
+    "inf_adicionais": "",
+    "observacoes": "",
+    "generico": ""
+   },
+   "IBSMun": {
+    "cst": "000 - Operação Tributável com Alíquota Básica",
+    "cClassTrib": "000001 - Situações tributadas integralmente pelo IBS e CBS.",
+    "pIBSMun": "0.00",
+    "vigencia_de": "2026-01-01",
+    "vigencia_ate": "2026-12-31",
+    "dispositivo_legal": "Art. 344 da LC 214/2025",
+    "gDeson": {
+     "CST_trib": "",
+     "cClassTrib_trib": "",
+     "pAliq": ""
+    }
+   },
+   "CBS": {
+    "cst": "000 - Operação Tributável com Alíquota Básica",
+    "cClassTrib": "000001 - Situações tributadas integralmente pelo IBS e CBS.",
+    "pCBS": "0.90",
+    "vigencia_de": "2026-01-01",
+    "vigencia_ate": "2026-12-31",
+    "dispositivo_legal": "Art. 346 da LC 214/2025",
+    "gDeson": {
+     "CST_trib": "",
+     "cClassTrib_trib": "",
+     "pAliq": ""
+    }
+   },
+   "IS": {
+    "cst": "2 - Não ocorrência do Fato Gerador",
+    "cClassTrib": "",
+    "pIS": ""
+   },
+   "IPI": {
+    "cst": "53 - Saída Não Tributada",
+    "cenq": "",
+    "pIPI": ""
+   },
+   "mensagem": "Sugestão de regra tributária (modo demonstração, valores do exemplo do Swagger).",
+   "cfop": "",
+   "cfop_entrada": "",
+   "cest": "",
+   "cod_prod": "",
+   "NCM": "10063021",
+   "ex_tipi": "",
+   "EAN": "",
+   "cean14": ""
+  },
+  "creditos_consumidos": 1
+ },
+ "item": {
+  "ncm": "10063021",
+  "barra1": "7890000000017",
+  "origem": ""
+ }
+}

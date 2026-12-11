@@ -1,0 +1,11 @@
+{
+ "name": "sem_regras",
+ "retorno": {
+  "mensagem": "NCM invalido"
+ },
+ "item": {
+  "ncm": "123",
+  "barra1": "x",
+  "origem": "0"
+ }
+}

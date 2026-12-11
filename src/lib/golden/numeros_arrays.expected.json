@@ -1,0 +1,201 @@
+{
+  "resumo": [
+    {
+      "titulo": "CFOP entrada",
+      "valor": "1102, 1403",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST ICMS entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "Alíq. ICMS (%)",
+      "valor": "18,00",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST IPI entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST PIS entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST COFINS entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CEST",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "cClassTrib",
+      "valor": "000001",
+      "largo": false,
+      "alerta": false
+    }
+  ],
+  "icms": [
+    {
+      "titulo": "ICMS",
+      "campos": [
+        {
+          "titulo": "Alíquota (%)",
+          "valor": "18,00",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíq. cons. final (%)",
+          "valor": "12,50",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CFOP entrada",
+          "valor": "1102, 1403",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "x",
+          "valor": "true",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Indicador de crédito",
+          "valor": "1 — Com crédito",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "ipi": [],
+  "pisCofins": [
+    {
+      "titulo": "PIS",
+      "campos": [
+        {
+          "titulo": "Alíquota (%)",
+          "valor": "1,65",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "reforma": [
+    {
+      "titulo": "IBS — Município",
+      "campos": [
+        {
+          "titulo": "cClassTrib",
+          "valor": "abc",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "CBS · 000001",
+      "campos": [
+        {
+          "titulo": "cClassTrib",
+          "valor": "1",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota CBS (%)",
+          "valor": "0,90",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "CBS · Desoneração (gDeson)",
+      "campos": [
+        {
+          "titulo": "cClassTrib tributado",
+          "valor": "200003",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota (%)",
+          "valor": "5,00",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "produtoNcm": [
+    {
+      "titulo": "Conferência com a nota",
+      "campos": [
+        {
+          "titulo": "NCM da nota",
+          "valor": "22021000",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "NCM Busca.Legal",
+          "valor": "22021000",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Barra1 da nota",
+          "valor": "",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "EAN Busca.Legal",
+          "valor": "",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Origem enviada",
+          "valor": "8",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Produto identificado (regra atual)",
+      "campos": [
+        {
+          "titulo": "NCM",
+          "valor": "22021000",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "mensagemReforma": "m",
+  "cClassTrib": "000001",
+  "ncmDivergente": false
+}

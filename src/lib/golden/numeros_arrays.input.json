@@ -1,0 +1,44 @@
+{
+ "name": "numeros_arrays",
+ "retorno": {
+  "regra_atual": {
+   "NCM": 22021000,
+   "icms": {
+    "aliquota": 18,
+    "aliquota_cf": "12.5",
+    "cfop_entrada": [
+     "1102",
+     "1403"
+    ],
+    "cest": null,
+    "x": true,
+    "indicador_credito": 1
+   },
+   "pis": {
+    "aliquota": 1.65
+   }
+  },
+  "regra_reforma": {
+   "CBS": {
+    "cClassTrib": "1",
+    "pCBS": 0.9,
+    "gDeson": {
+     "cClassTrib_trib": "200003",
+     "pAliq": "5"
+    }
+   },
+   "IBSMun": {
+    "cClassTrib": "abc"
+   },
+   "IS": {
+    "pIS": ""
+   },
+   "mensagem": "m"
+  }
+ },
+ "item": {
+  "ncm": "22021000",
+  "barra1": "",
+  "origem": "8"
+ }
+}

@@ -1,0 +1,595 @@
+{
+  "resumo": [
+    {
+      "titulo": "CFOP entrada",
+      "valor": "1401",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST ICMS entrada",
+      "valor": "60",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "Alíq. ICMS (%)",
+      "valor": "18,00",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST IPI entrada",
+      "valor": "49",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST PIS entrada",
+      "valor": "50",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST COFINS entrada",
+      "valor": "50",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CEST",
+      "valor": "1706201",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "cClassTrib",
+      "valor": "000001",
+      "largo": false,
+      "alerta": false
+    }
+  ],
+  "icms": [
+    {
+      "titulo": "ICMS",
+      "campos": [
+        {
+          "titulo": "CFOP",
+          "valor": "5405",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CFOP entrada",
+          "valor": "1401",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CEST",
+          "valor": "1706201",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CST",
+          "valor": "60",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíq. cons. final (%)",
+          "valor": "18,00",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/05/2026",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "31/03/2027",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "RICMS/SP, art313W",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Informações adicionais",
+          "valor": "RICMS/SP, art313W",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Crédito de ICMS (entrada)",
+      "campos": [
+        {
+          "titulo": "Indicador de crédito",
+          "valor": "0 — Sem crédito",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CST entrada",
+          "valor": "60",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/01/2001",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "RICMS/SP, art 59, art61, art272",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "ipi": [
+    {
+      "titulo": "IPI",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "53",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Enquadramento (cEnq)",
+          "valor": "999",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Genérico",
+          "valor": "ipi_equiparado=1;ipi_cenq=999",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/05/2015",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "LF 13097/2015, art18",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Informações adicionais",
+          "valor": "LF 13097/2015, art18",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Crédito de IPI (entrada)",
+      "campos": [
+        {
+          "titulo": "Indicador de crédito",
+          "valor": "0 — Sem crédito",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CST entrada",
+          "valor": "49",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "pisCofins": [
+    {
+      "titulo": "PIS",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "01",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Composição da BC",
+          "valor": "2",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota (%)",
+          "valor": "1,65",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/12/2002",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "31/12/2026",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "LF 10637/2002, art1. LF 10637/2002, art2",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Crédito de PIS (entrada)",
+      "campos": [
+        {
+          "titulo": "Indicador de crédito",
+          "valor": "1 — Com crédito",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CST entrada",
+          "valor": "50",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Crédito (%)",
+          "valor": "100,00",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/12/2002",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "31/12/2026",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "LF 10637/2002, art3, incI",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "COFINS",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "01",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Composição da BC",
+          "valor": "2",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota (%)",
+          "valor": "7,60",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/02/2004",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "31/12/2026",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "LF 10833/2003, art1. LF 10833/2003, art2",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Crédito de COFINS (entrada)",
+      "campos": [
+        {
+          "titulo": "Indicador de crédito",
+          "valor": "1 — Com crédito",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "CST entrada",
+          "valor": "50",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Crédito (%)",
+          "valor": "100,00",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "01/02/2004",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "31/12/2026",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "LF 10833/2003, art3, incI",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "reforma": [
+    {
+      "titulo": "IBS — UF · 000001",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "000 - Operação Tributável com Alíquota Básica",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "cClassTrib",
+          "valor": "000001 - Situações tributadas integralmente pelo IBS e CBS.",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Composição da BC",
+          "valor": "Valor da operação sem tributos:  vBC = (qTrib * vUnTrib) + vFrete + vSeg - vDesc + vOutro - vPIS - vCOFINS - vICMS",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota IBS UF (%)",
+          "valor": "0,10",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "2026-01-01",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "2026-12-31",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "Art. 343 da LC 214/2025",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "IBS — Município · 000001",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "000 - Operação Tributável com Alíquota Básica",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "cClassTrib",
+          "valor": "000001 - Situações tributadas integralmente pelo IBS e CBS.",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota IBS Mun. (%)",
+          "valor": "0,00",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "2026-01-01",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "2026-12-31",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "Art. 344 da LC 214/2025",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "CBS · 000001",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "000 - Operação Tributável com Alíquota Básica",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "cClassTrib",
+          "valor": "000001 - Situações tributadas integralmente pelo IBS e CBS.",
+          "largo": true,
+          "alerta": false
+        },
+        {
+          "titulo": "Alíquota CBS (%)",
+          "valor": "0,90",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência de",
+          "valor": "2026-01-01",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Vigência até",
+          "valor": "2026-12-31",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Dispositivo legal",
+          "valor": "Art. 346 da LC 214/2025",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Imposto Seletivo",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "2 - Não ocorrência do Fato Gerador",
+          "largo": true,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "IPI (reforma)",
+      "campos": [
+        {
+          "titulo": "CST",
+          "valor": "53 - Saída Não Tributada",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Dados do produto (reforma)",
+      "campos": [
+        {
+          "titulo": "NCM",
+          "valor": "22021090",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "produtoNcm": [
+    {
+      "titulo": "Conferência com a nota",
+      "campos": [
+        {
+          "titulo": "NCM da nota",
+          "valor": "2202.10.00",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "NCM Busca.Legal",
+          "valor": "22021090",
+          "largo": false,
+          "alerta": true
+        },
+        {
+          "titulo": "Barra1 da nota",
+          "valor": "7890000000048",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "EAN Busca.Legal",
+          "valor": "7890000000048",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Origem enviada",
+          "valor": "0",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    },
+    {
+      "titulo": "Produto identificado (regra atual)",
+      "campos": [
+        {
+          "titulo": "Código do produto",
+          "valor": "NCM_22021090-0",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "NCM",
+          "valor": "22021090",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "EAN",
+          "valor": "7890000000048",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "mensagemReforma": "Sugestão de regra tributária (modo demonstração, valores do exemplo do Swagger).",
+  "cClassTrib": "000001",
+  "ncmDivergente": true
+}

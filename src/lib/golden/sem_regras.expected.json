@@ -1,0 +1,96 @@
+{
+  "resumo": [
+    {
+      "titulo": "CFOP entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST ICMS entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "Alíq. ICMS (%)",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST IPI entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST PIS entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CST COFINS entrada",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "CEST",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    },
+    {
+      "titulo": "cClassTrib",
+      "valor": "",
+      "largo": false,
+      "alerta": false
+    }
+  ],
+  "icms": [],
+  "ipi": [],
+  "pisCofins": [],
+  "reforma": [],
+  "produtoNcm": [
+    {
+      "titulo": "Conferência com a nota",
+      "campos": [
+        {
+          "titulo": "NCM da nota",
+          "valor": "123",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "NCM Busca.Legal",
+          "valor": "",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Barra1 da nota",
+          "valor": "x",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "EAN Busca.Legal",
+          "valor": "",
+          "largo": false,
+          "alerta": false
+        },
+        {
+          "titulo": "Origem enviada",
+          "valor": "0",
+          "largo": false,
+          "alerta": false
+        }
+      ]
+    }
+  ],
+  "mensagemReforma": "",
+  "cClassTrib": "",
+  "ncmDivergente": false
+}
